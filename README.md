@@ -18,7 +18,7 @@ npm install
 npm start
 ```
 
-Open `http://localhost:3000` in a browser. Set `PORT` to use another port. Orders and settlements update `data/db.json`. The included records and shop details are fictional, and you can use a disposable copy for experiments.
+Open `http://localhost:3000` in a browser. Set `PORT` to use another port. Orders and settlements update `data/db.json`, so use a disposable copy for experiments.
 
 Run the tests with
 
@@ -43,7 +43,11 @@ An AI coding agent helped investigate a discrepancy between checkout and printed
 2. A regression test demonstrated that a mixed-slab, capped-coupon invoice disagreed with checkout.
 3. The invoice calculation was changed to reuse `pricing.computeTotals()`, preserving the existing invoice row format.
 4. The tests were updated to reflect the corrected behavior. All five passed with `node --test`.
-5. A temporary app copy was used to compare a rendered invoice with its recorded order. The original data checksum remained unchanged. The public demo uses separate fictional records.
+5. A temporary app copy was used to compare a rendered invoice with its recorded order. The original data checksum remained unchanged.
+
+A second ticket addressed date range filtering and Khata settlements. Tests cover calendar ordering across month and year boundaries, ISO date picker inputs, malformed dates, and settlement amounts sent as strings by the browser form. Valid numeric text is converted before updating the ledger, while malformed, zero, and negative amounts leave the customer unchanged.
+
+Run all invoice, date and settlement checks with `npm test`.
 
 This workflow illustrates how an agent can assist with code navigation, hypothesis testing and a focused fix. The test output and recorded figures provide evidence for reviewing the change.
 

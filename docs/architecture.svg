@@ -61,7 +61,7 @@
 <rect x="626" y="427" width="248" height="74" rx="8" class="ticket"/>
 <text x="640" y="451">orders.js · list()</text><text x="640" y="474" class="small">Search · status · date filters · sort</text>
 <rect x="890" y="427" width="266" height="74" rx="8" class="ticket"/>
-<text x="904" y="451">dates.js</text><text x="904" y="474" class="small">today() · normalizeDateKey() · getFiscalYear()</text>
+<text x="904" y="451">dates.js</text><text x="904" y="474" class="small">normalizeDateKey() · toSortableDateKey()</text>
 <rect x="626" y="514" width="248" height="74" rx="8" class="ticket"/>
 <text x="640" y="538">ledger.js · recordSettlement()</text><text x="640" y="561" class="small">Updates totals and prepends settlement</text>
 <rect x="890" y="514" width="266" height="74" rx="8" class="box"/>
@@ -87,8 +87,8 @@
 <text x="44" y="576">1 Browser request → 2 server.js routes → 3 orders route</text>
 <text x="44" y="597">4 Settlement route → ledger.recordSettlement() → store.write()</text>
 <text x="44" y="620" class="small">Order dates come from dates.today() as DD/MM/YYYY strings.</text>
-<text x="44" y="641" class="small">orders.list() normalizes filter inputs, then compares date strings.</text>
-<text x="44" y="662" class="small">It also sorts by raw date string, newest first.</text>
+<text x="44" y="641" class="small">orders.list() converts valid dates to sortable YYYYMMDD keys.</text>
+<text x="44" y="662" class="small">It sorts calendar dates descending and excludes invalid dates from ranges.</text>
 
 <rect x="28" y="704" width="1144" height="68" rx="10" class="box"/>
 <rect x="44" y="720" width="22" height="16" rx="3" class="ticket"/>
